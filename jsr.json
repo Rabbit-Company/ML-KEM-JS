@@ -1,0 +1,8 @@
+{
+	"name": "@rabbit-company/ml-kem",
+	"version": "1.0.0",
+	"exports": "./src/mlkem.ts",
+	"publish": {
+		"include": ["LICENSE", "README.md", "src/mlkem.ts", "src/mlkem_wasm.js", "src/mlkem_wasm.d.ts", "src/mlkem_wasm_base64.ts"]
+	}
+}

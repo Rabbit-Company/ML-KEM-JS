@@ -1,0 +1,59 @@
+{
+	"name": "@rabbit-company/ml-kem",
+	"version": "1.0.0",
+	"main": "./module/mlkem.js",
+	"types": "./module/mlkem.d.ts",
+	"exports": {
+		".": {
+			"types": "./module/mlkem.d.ts",
+			"default": "./module/mlkem.js"
+		}
+	},
+	"description": "ML-KEM (FIPS 203) post-quantum key encapsulation for JavaScript, compiled to WebAssembly from RustCrypto",
+	"type": "module",
+	"sideEffects": false,
+	"homepage": "https://github.com/Rabbit-Company/ML-KEM-JS",
+	"funding": "https://rabbit-company.com/donation",
+	"author": "Rabbit Company <info@rabbit-company.com>",
+	"license": "MIT",
+	"private": false,
+	"scripts": {
+		"build-rust": "cargo test --release && wasm-pack build --target web --out-name mlkem_wasm --scope rabbit-company && bun embed-wasm.ts",
+		"build": "bun run build.ts",
+		"test": "bun test",
+		"typecheck": "tsc --noEmit"
+	},
+	"files": [
+		"module/mlkem.js",
+		"module/mlkem.d.ts"
+	],
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Rabbit-Company/ML-KEM-JS.git"
+	},
+	"contributors": [
+		"Rabbit Company <info@rabbit-company.com> (https://github.com/Rabbit-Company)"
+	],
+	"bugs": {
+		"url": "https://github.com/Rabbit-Company/ML-KEM-JS/issues",
+		"email": "info@rabbit-company.com"
+	},
+	"keywords": [
+		"ml-kem",
+		"kyber",
+		"fips-203",
+		"post-quantum",
+		"pqc",
+		"kem",
+		"key-encapsulation",
+		"encryption",
+		"wasm",
+		"security"
+	],
+	"devDependencies": {
+		"@rabbit-company/logger": "^5.6.1",
+		"@types/bun": "^1.4.5",
+		"bun-plugin-dts": "^0.4.0",
+		"wasm-pack": "^0.15.1"
+	}
+}
